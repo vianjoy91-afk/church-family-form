@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Church Family Database Form</title>
+    <style>
+        :root {
+            --color-white: rgba(255, 255, 255, 1);
+            --color-black: rgba(0, 0, 0, 1);
+            --color-cream-50: rgba(252, 252, 249, 1);
+            --color-cream-100: rgba(255, 255, 253, 1);
+            --color-gray-200: rgba(245, 245, 245, 1);
+            --color-gray-300: rgba(167, 169, 169, 1);
+            --color-gray-400: rgba(119, 124, 124, 1);
+            --color-slate-500: rgba(98, 108, 113, 1);
+            --color-brown-600: rgba(94, 82, 64, 1);
+            --color-charcoal-700: rgba(31, 33, 33, 1);
+            --color-charcoal-800: rgba(38, 40, 40, 1);
+            --color-slate-900: rgba(19, 52, 59, 1);
+            --color-teal-300: rgba(50, 184, 198, 1);
+            --color-teal-400: rgba(45, 166, 178, 1);
+            --color-teal-500: rgba(33, 128, 141, 1);
+            --color-teal-600: rgba(29, 116, 128, 1);
+            --color-teal-700: rgba(26, 104, 115, 1);
+            --color-brown-600-rgb: 94, 82, 64;
+            --color-teal-500-rgb: 33, 128, 141;
+            --color-slate-900-rgb: 19, 52, 59;
+            --color-background: var(--color-cream-50);
+            --color-surface: var(--color-cream-100);
+            --color-text: var(--color-slate-900);
+            --color-text-secondary: var(--color-slate-500);
+            --color-primary: var(--color-teal-500);
+            --color-primary-hover: var(--color-teal-600);
+            --color-primary-active: var(--color-teal-700);
+            --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+            --font-family-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-size-sm: 12px;
+            --font-size-base: 14px;
+            --font-size-lg: 16px;
+            --font-size-xl: 18px;
+            --font-size-2xl: 20px;
+            --font-size-3xl: 24px;
+            --space-4: 4px;
+            --space-8: 8px;
+            --space-12: 12px;
+            --space-16: 16px;
+            --space-20: 20px;
+            --space-24: 24px;
+            --space-32: 32px;
+            --radius-base: 8px;
+            --radius-lg: 12px;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-gray-400-rgb: 119, 124, 124;
+                --color-teal-300-rgb: 50, 184, 198;
+                --color-gray-300-rgb: 167, 169, 169;
+                --color-gray-200-rgb: 245, 245, 245;
+                --color-background: var(--color-charcoal-700);
+                --color-surface: var(--color-charcoal-800);
+                --color-text: var(--color-gray-200);
+                --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+                --color-primary: var(--color-teal-300);
+                --color-primary-hover: var(--color-teal-400);
+                --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+                --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+                --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+                --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family-base);
+            background-color: var(--color-background);
+            color: var(--color-text);
+            padding: var(--space-20);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            padding: var(--space-32);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: var(--space-32);
+            padding-bottom: var(--space-24);
+            border-bottom: 2px solid var(--color-border);
+        }
+
+        .header h1 {
+            font-size: var(--font-size-3xl);
+            color: var(--color-primary);
+            margin-bottom: var(--space-8);
+        }
+
+        .header p {
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-base);
+        }
+
+        .section {
+            margin-bottom: var(--space-32);
+        }
+
+        .section-title {
+            font-size: var(--font-size-xl);
+            color: var(--color-primary);
+            margin-bottom: var(--space-16);
+            padding-bottom: var(--space-8);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .form-group {
+            margin-bottom: var(--space-20);
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: var(--space-8);
+            color: var(--color-text);
+            font-size: var(--font-size-base);
+        }
+
+        .required {
+            color: var(--color-primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: var(--space-12);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+            background: var(--color-background);
+            color: var(--color-text);
+            font-size: var(--font-size-base);
+            font-family: var(--font-family-base);
+            transition: border-color 0.2s;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(var(--color-teal-500-rgb), 0.1);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 80px;
+            white-space: pre-wrap;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: var(--space-20);
+            flex-wrap: wrap;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: var(--space-8);
+            cursor: pointer;
+        }
+
+        .radio-label input[type="radio"] {
+            cursor: pointer;
+        }
+
+        .member-card {
+            background: var(--color-background);
+            border: 1px solid var(--color-card-border);
+            border-radius: var(--radius-base);
+            padding: var(--space-20);
+            margin-bottom: var(--space-16);
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        .member-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-16);
+        }
+
+        .member-number {
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        .remove-btn {
+            background: transparent;
+            border: 1px solid var(--color-border);
+            color: var(--color-text);
+            padding: var(--space-8) var(--space-16);
+            border-radius: var(--radius-base);
+            cursor: pointer;
+            font-size: var(--font-size-sm);
+            transition: all 0.2s;
+        }
+
+        .remove-btn:hover {
+            background: var(--color-secondary-hover);
+        }
+
+        .btn {
+            padding: var(--space-12) var(--space-24);
+            border-radius: var(--radius-base);
+            font-size: var(--font-size-base);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: var(--color-primary-hover);
+        }
+
+        .btn-secondary {
+            background: var(--color-secondary);
+            color: var(--color-text);
+            border: 1px solid var(--color-border);
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: var(--color-secondary-hover);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-16);
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: var(--space-16);
+        }
+
+        .submit-options {
+            display: flex;
+            justify-content: center;
+            margin-top: var(--space-24);
+            padding-top: var(--space-20);
+            border-top: 2px solid var(--color-border);
+        }
+
+        .actions {
+            display: flex;
+            gap: var(--space-12);
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: var(--space-16);
+        }
+
+        .status-banner {
+            display: none;
+            margin-top: var(--space-20);
+            padding: var(--space-16);
+            border-radius: var(--radius-base);
+            font-size: var(--font-size-base);
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .status-banner.success {
+            display: block;
+            background: rgba(33, 128, 141, 0.14);
+            border: 1px solid var(--color-primary);
+            color: var(--color-text);
+        }
+
+        .status-banner.error {
+            display: block;
+            background: rgba(220, 38, 38, 0.12);
+            border: 1px solid rgba(220, 38, 38, 0.5);
+            color: var(--color-text);
+        }
+
+        .exporting .actions,
+        .exporting .submit-options,
+        .exporting .status-banner,
+        .exporting .remove-btn,
+        .exporting #addMemberBtn {
+            display: none !important;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: var(--space-20);
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+        @media print {
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            body {
+                padding: 0;
+            }
+
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+
+            .actions, .submit-options, .status-banner, .remove-btn, #addMemberBtn {
+                display: none !important;
+            }
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: var(--space-8);
+            cursor: pointer;
+            margin-bottom: var(--space-8);
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            cursor: pointer;
+        }
+
+        .help-text {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+            margin-top: var(--space-4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="formContainer">
+        <div class="header">
+            <h1>✝ Church Family Database Form</h1>
+            <p>Complete form for each family in the community</p>
+        </div>
+
+        <form id="familyForm">
+            <!-- Basic Family Information -->
+            <div class="section">
+                <h2 class="section-title">Basic Family Information</h2>
+                
+                <div class="form-group">
+                    <label class="form-label">
+                        Number of Family Members <span class="required">*</span>
+                    </label>
+                    <input type="number" class="form-control" id="memberCount" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        Registered with Church <span class="required">*</span>
+                    </label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="registered" value="yes" required>
+                            <span>Yes</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="registered" value="no">
+                            <span>No</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        Head of Family Name <span class="required">*</span>
+                    </label>
+                    <input type="text" class="form-control" id="headOfFamily" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        Residential Address <span class="required">*</span>
+                    </label>
+                    <textarea class="form-control" id="address" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        Residence Type <span class="required">*</span>
+                    </label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="residenceType" value="owned" required>
+                            <span>Owned</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="residenceType" value="rented">
+                            <span>Rented</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Family Demographics -->
+            <div class="section">
+                <h2 class="section-title">Family Demographics</h2>
+                
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label class="form-label">Number of Males</label>
+                        <input type="number" class="form-control" id="maleCount" min="0" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Number of Females</label>
+                        <input type="number" class="form-control" id="femaleCount" min="0" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Number of Children</label>
+                        <input type="number" class="form-control" id="childrenCount" min="0" value="0">
+                        <p class="help-text">Below 18 years</p>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Number of Elderly</label>
+                        <input type="number" class="form-control" id="elderlyCount" min="0" value="0">
+                        <p class="help-text">Above 60 years</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Family Members Details -->
+            <div class="section">
+                <h2 class="section-title">Family Members Details</h2>
+                <div id="membersContainer"></div>
+                <button type="button" class="btn btn-secondary" id="addMemberBtn">+ Add Family Member</button>
+            </div>
+
+            <!-- Special Circumstances -->
+            <div class="section">
+                <h2 class="section-title">Special Circumstances</h2>
+                
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="hasElderlyAlone">
+                        <span>Elderly or family member living alone</span>
+                    </label>
+                </div>
+
+                <div class="form-group" id="elderlyAloneDetails" style="display: none;">
+                    <label class="form-label">Details of person living alone</label>
+                    <textarea class="form-control" id="elderlyAloneInfo" placeholder="Name, age, relationship, reason..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Medical Conditions</label>
+                    <textarea class="form-control" id="medicalConditions" placeholder="List any chronic illnesses, disabilities, or ongoing medical treatments..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Mental Health Concerns</label>
+                    <textarea class="form-control" id="mentalHealth" placeholder="Any mental health conditions that may require pastoral care or support..."></textarea>
+                </div>
+            </div>
+
+            <!-- Submit & Download Options -->
+            <div class="submit-options">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="autoDownloadPdf" checked>
+                    <span>Also save a PDF copy to my device when submitting</span>
+                </label>
+            </div>
+
+            <div class="actions">
+                <button type="submit" class="btn btn-primary" id="submitDbBtn">Submit to Church Database</button>
+                <button type="button" class="btn btn-secondary" id="downloadPdfBtn">Download PDF Copy</button>
+                <button type="button" class="btn btn-secondary" id="resetBtn">Reset Form (New Family)</button>
+            </div>
+
+            <div class="status-banner" id="statusBanner"></div>
+        </form>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script>
+        // PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL BELOW:
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw9oQsjFjQe1zrRAhMHx3XM4T-9vn7lTl_P2_efzHtRhznHeq1aidzDU2jpz9cfWnQSYg/exec';
+
+        let memberIndex = 0;
+
+        const memberTemplate = (index) => `
+            <div class="member-card" data-member="${index}">
+                <div class="member-header">
+                    <span class="member-number">Member ${index + 1}</span>
+                    <button type="button" class="remove-btn" onclick="removeMember(${index})">Remove</button>
+                </div>
+                
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label class="form-label">Full Name <span class="required">*</span></label>
+                        <input type="text" class="form-control" name="member_name_${index}" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Relationship with HOF <span class="required">*</span></label>
+                        <select class="form-control" name="member_relation_${index}" required>
+                            <option value="">Select...</option>
+                            <option value="self">Self (Head of Family)</option>
+                            <option value="spouse">Spouse</option>
+                            <option value="son">Son</option>
+                            <option value="daughter">Daughter</option>
+                            <option value="father">Father</option>
+                            <option value="mother">Mother</option>
+                            <option value="brother">Brother</option>
+                            <option value="sister">Sister</option>
+                            <option value="grandfather">Grandfather</option>
+                            <option value="grandmother">Grandmother</option>
+                            <option value="grandson">Grandson</option>
+                            <option value="granddaughter">Granddaughter</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label class="form-label">Date of Birth</label>
+                        <input type="date" class="form-control" name="member_dob_${index}">
+                        <p class="help-text">Auto-calculates age when entered</p>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Age</label>
+                        <input type="number" class="form-control" name="member_age_${index}" min="0" placeholder="Auto or enter if DOB unknown">
+                        <p class="help-text">Enter manually if Date of Birth is not known</p>
+                    </div>
+                </div>
+
+                <div class="grid-3">
+                    <div class="form-group">
+                        <label class="form-label">Gender</label>
+                        <select class="form-control" name="member_gender_${index}">
+                            <option value="">Select...</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Marital Status</label>
+                        <select class="form-control" name="member_marital_${index}">
+                            <option value="">Select...</option>
+                            <option value="single">Single</option>
+                            <option value="married">Married</option>
+                            <option value="widowed">Widowed</option>
+                            <option value="divorced">Divorced</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Blood Group</label>
+                        <select class="form-control" name="member_blood_${index}">
+                            <option value="">Select...</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Profession / Occupation</label>
+                    <input type="text" class="form-control" name="member_profession_${index}" placeholder="Student, Employed, Retired, Business, etc.">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Current Location</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="member_location_${index}" value="india">
+                            <span>India</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="member_location_${index}" value="abroad">
+                            <span>Abroad</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group" id="abroadDetails_${index}" style="display: none;">
+                    <label class="form-label">Country / City (if abroad)</label>
+                    <input type="text" class="form-control" name="member_abroad_location_${index}" placeholder="e.g., Dubai, USA, UK">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Contact Number</label>
+                    <input type="tel" class="form-control" name="member_contact_${index}" placeholder="+91 XXXXX XXXXX">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-control" name="member_email_${index}" placeholder="example@email.com">
+                </div>
+            </div>
+        `;
+
+        function calculateAgeFromDob(dobString) {
+            if (!dobString) return '';
+            const parts = dobString.split('-');
+            if (parts.length !== 3) return '';
+            const year = Number(parts[0]);
+            const month = Number(parts[1]);
+            const day = Number(parts[2]);
+            if (!year || !month || !day) return '';
+
+            const today = new Date();
+            let age = today.getFullYear() - year;
+            const currentMonth = today.getMonth() + 1;
+            const currentDay = today.getDate();
+
+            if (currentMonth < month || (currentMonth === month && currentDay < day)) {
+                age--;
+            }
+
+            return age >= 0 ? String(age) : '0';
+        }
+
+        function attachMemberListeners(index) {
+            const locationRadios = document.querySelectorAll(`input[name="member_location_${index}"]`);
+            locationRadios.forEach(radio => {
+                radio.addEventListener('change', function() {
+                    const abroadDetails = document.getElementById(`abroadDetails_${index}`);
+                    abroadDetails.style.display = this.value === 'abroad' ? 'block' : 'none';
+                });
+            });
+
+            const dobInput = document.querySelector(`input[name="member_dob_${index}"]`);
+            const ageInput = document.querySelector(`input[name="member_age_${index}"]`);
+
+            if (dobInput && ageInput) {
+                dobInput.addEventListener('change', function() {
+                    if (this.value) {
+                        ageInput.value = calculateAgeFromDob(this.value);
+                    } else {
+                        ageInput.value = '';
+                    }
+                });
+
+                ageInput.addEventListener('input', function() {
+                    if (!dobInput.value && this.value !== '') {
+                        const num = Number(this.value);
+                        if (!Number.isNaN(num) && num < 0) {
+                            this.value = '0';
+                        }
+                    }
+                });
+            }
+        }
+
+        function addMember() {
+            const container = document.getElementById('membersContainer');
+            const div = document.createElement('div');
+            div.innerHTML = memberTemplate(memberIndex);
+            container.appendChild(div.firstElementChild);
+
+            attachMemberListeners(memberIndex);
+            memberIndex++;
+        }
+
+        function removeMember(index) {
+            const memberCard = document.querySelector(`[data-member="${index}"]`);
+            if (memberCard) {
+                memberCard.remove();
+            }
+        }
+
+        document.getElementById('addMemberBtn').addEventListener('click', addMember);
+
+        document.getElementById('hasElderlyAlone').addEventListener('change', function() {
+            document.getElementById('elderlyAloneDetails').style.display = this.checked ? 'block' : 'none';
+        });
+
+        function showStatus(type, message) {
+            const banner = document.getElementById('statusBanner');
+            banner.className = 'status-banner ' + type;
+            banner.textContent = message;
+        }
+
+        function clearStatus() {
+            const banner = document.getElementById('statusBanner');
+            banner.className = 'status-banner';
+            banner.textContent = '';
+        }
+
+        document.getElementById('resetBtn').addEventListener('click', function() {
+            if (confirm('Are you sure you want to reset the form? All data will be cleared.')) {
+                document.getElementById('familyForm').reset();
+                document.getElementById('membersContainer').innerHTML = '';
+                document.getElementById('elderlyAloneDetails').style.display = 'none';
+                clearStatus();
+                memberIndex = 0;
+                addMember();
+            }
+        });
+
+        function collectFormData() {
+            const members = [];
+            document.querySelectorAll('.member-card').forEach((card) => {
+                const idx = card.dataset.member;
+                members.push({
+                    name: card.querySelector(`input[name="member_name_${idx}"]`)?.value || '',
+                    relation: card.querySelector(`select[name="member_relation_${idx}"]`)?.value || '',
+                    dob: card.querySelector(`input[name="member_dob_${idx}"]`)?.value || '',
+                    age: card.querySelector(`input[name="member_age_${idx}"]`)?.value || '',
+                    gender: card.querySelector(`select[name="member_gender_${idx}"]`)?.value || '',
+                    marital: card.querySelector(`select[name="member_marital_${idx}"]`)?.value || '',
+                    bloodGroup: card.querySelector(`select[name="member_blood_${idx}"]`)?.value || '',
+                    profession: card.querySelector(`input[name="member_profession_${idx}"]`)?.value || '',
+                    location: card.querySelector(`input[name="member_location_${idx}"]:checked`)?.value || '',
+                    abroadLoc: card.querySelector(`input[name="member_abroad_location_${idx}"]`)?.value || '',
+                    contact: card.querySelector(`input[name="member_contact_${idx}"]`)?.value || '',
+                    email: card.querySelector(`input[name="member_email_${idx}"]`)?.value || ''
+                });
+            });
+
+            return {
+                memberCount: document.getElementById('memberCount').value,
+                registered: document.querySelector('input[name="registered"]:checked')?.value || '',
+                headOfFamily: document.getElementById('headOfFamily').value,
+                address: document.getElementById('address').value,
+                residenceType: document.querySelector('input[name="residenceType"]:checked')?.value || '',
+                maleCount: document.getElementById('maleCount').value,
+                femaleCount: document.getElementById('femaleCount').value,
+                childrenCount: document.getElementById('childrenCount').value,
+                elderlyCount: document.getElementById('elderlyCount').value,
+                hasElderlyAlone: document.getElementById('hasElderlyAlone').checked,
+                elderlyAloneInfo: document.getElementById('elderlyAloneInfo').value,
+                medicalConditions: document.getElementById('medicalConditions').value,
+                mentalHealth: document.getElementById('mentalHealth').value,
+                members: members
+            };
+        }
+
+        function buildTextFallbackPdf(doc) {
+            let yPos = 20;
+            const lineHeight = 6.5;
+            const pageHeight = 280;
+            const maxWidth = 170;
+
+            doc.setFontSize(16);
+            doc.setFont(undefined, 'bold');
+            doc.text('Church Family Database Form', 105, yPos, { align: 'center' });
+            yPos += 14;
+
+            doc.setFontSize(10);
+            doc.setFont(undefined, 'normal');
+
+            const ensureSpace = (needed = lineHeight) => {
+                if (yPos + needed > pageHeight) {
+                    doc.addPage();
+                    yPos = 20;
+                }
+            };
+
+            const addSection = (title) => {
+                ensureSpace(14);
+                doc.setFont(undefined, 'bold');
+                doc.setFontSize(12);
+                doc.text(title, 20, yPos);
+                yPos += lineHeight + 1;
+                doc.setFont(undefined, 'normal');
+                doc.setFontSize(10);
+            };
+
+            const addField = (label, value, xOffset = 20) => {
+                const text = `${label}: ${value || 'N/A'}`;
+                const wrappedLines = doc.splitTextToSize(text, maxWidth - (xOffset - 20));
+                ensureSpace(wrappedLines.length * lineHeight);
+                doc.text(wrappedLines, xOffset, yPos);
+                yPos += wrappedLines.length * lineHeight;
+            };
+
+            const data = collectFormData();
+
+            addSection('Basic Family Information');
+            addField('Number of Members', data.memberCount);
+            addField('Registered with Church', data.registered);
+            addField('Head of Family', data.headOfFamily);
+            addField('Address', data.address);
+            addField('Residence Type', data.residenceType);
+            yPos += 4;
+
+            addSection('Family Demographics');
+            addField('Males', data.maleCount);
+            addField('Females', data.femaleCount);
+            addField('Children', data.childrenCount);
+            addField('Elderly', data.elderlyCount);
+            yPos += 4;
+
+            if (data.members.length > 0) {
+                addSection('Family Members Details');
+                data.members.forEach((m, i) => {
+                    ensureSpace(lineHeight + 2);
+                    doc.setFont(undefined, 'bold');
+                    doc.text(`Member ${i + 1}`, 24, yPos);
+                    yPos += lineHeight;
+                    doc.setFont(undefined, 'normal');
+
+                    addField('Name', m.name, 28);
+                    addField('Relation', m.relation, 28);
+                    addField('Date of Birth', m.dob, 28);
+                    addField('Age', m.age, 28);
+                    addField('Gender', m.gender, 28);
+                    addField('Marital Status', m.marital, 28);
+                    addField('Blood Group', m.bloodGroup, 28);
+                    addField('Profession', m.profession, 28);
+                    addField('Location', m.location === 'abroad' ? `Abroad (${m.abroadLoc || 'N/A'})` : m.location, 28);
+                    addField('Contact', m.contact, 28);
+                    addField('Email', m.email, 28);
+                    yPos += 3;
+                });
+            }
+
+            addSection('Special Circumstances');
+            addField('Elderly Living Alone', data.hasElderlyAlone ? 'Yes' : 'No');
+            if (data.hasElderlyAlone) {
+                addField('Details', data.elderlyAloneInfo);
+            }
+            addField('Medical Conditions', data.medicalConditions);
+            addField('Mental Health Concerns', data.mentalHealth);
+        }
+
+        async function generateAndDownloadPdf() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF('p', 'mm', 'a4');
+            const container = document.getElementById('formContainer');
+            const familyName = document.getElementById('headOfFamily').value || 'Family';
+            const sanitizedName = familyName.replace(/[^a-zA-Z0-9]/g, '_');
+            const date = new Date().toISOString().split('T')[0];
+
+            try {
+                if (typeof html2canvas === 'function') {
+                    container.classList.add('exporting');
+                    const canvas = await html2canvas(container, {
+                        scale: 2,
+                        useCORS: true,
+                        backgroundColor: getComputedStyle(document.body).backgroundColor || '#ffffff'
+                    });
+                    container.classList.remove('exporting');
+
+                    const imgData = canvas.toDataURL('image/png');
+                    const pdfWidth = doc.internal.pageSize.getWidth();
+                    const pdfHeight = doc.internal.pageSize.getHeight();
+                    const margin = 10;
+                    const usableWidth = pdfWidth - margin * 2;
+                    const imgHeight = (canvas.height * usableWidth) / canvas.width;
+                    const usablePageHeight = pdfHeight - margin * 2;
+
+                    let heightLeft = imgHeight;
+                    let position = margin;
+
+                    doc.addImage(imgData, 'PNG', margin, position, usableWidth, imgHeight);
+                    heightLeft -= usablePageHeight;
+
+                    while (heightLeft > 0) {
+                        position = margin - (imgHeight - heightLeft);
+                        doc.addPage();
+                        doc.addImage(imgData, 'PNG', margin, position, usableWidth, imgHeight);
+                        heightLeft -= usablePageHeight;
+                    }
+                } else {
+                    buildTextFallbackPdf(doc);
+                }
+            } catch (err) {
+                container.classList.remove('exporting');
+                buildTextFallbackPdf(doc);
+            }
+
+            doc.save(`Church_Family_${sanitizedName}_${date}.pdf`);
+        }
+
+        document.getElementById('downloadPdfBtn').addEventListener('click', generateAndDownloadPdf);
+
+        document.getElementById('familyForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            clearStatus();
+
+            if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL === 'YOUR_APPS_SCRIPT_WEB_APP_URL') {
+                showStatus('error', 'Setup incomplete: Paste your deployed Google Apps Script Web App URL into APPS_SCRIPT_URL in the HTML file.');
+                return;
+            }
+
+            const submitBtn = document.getElementById('submitDbBtn');
+            const originalText = submitBtn.textContent;
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+
+            try {
+                const payload = collectFormData();
+
+                // text/plain avoids CORS preflight issues with Google Apps Script Web Apps
+                const response = await fetch(APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+
+                if (result.status === 'success') {
+                    showStatus('success', `Submitted successfully! Your Family ID is ${result.familyId}.`);
+                    if (document.getElementById('autoDownloadPdf').checked) {
+                        await generateAndDownloadPdf();
+                    }
+                } else {
+                    showStatus('error', 'Submission failed: ' + (result.message || 'Unknown server error'));
+                }
+            } catch (err) {
+                showStatus('error', 'Network error while submitting. Please check your internet connection and try again.');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalText;
+            }
+        });
+
+        addMember();
+    </script>
+</body>
+</html>
