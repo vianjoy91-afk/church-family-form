@@ -923,7 +923,7 @@
 
         document.getElementById('downloadPdfBtn').addEventListener('click', generateAndDownloadPdf);
 
-        document.getElementById('familyForm').addEventListener('submit', async function(e) {
+       document.getElementById('familyForm').addEventListener('submit', async function(e) {
     e.preventDefault();
     clearStatus();
 
@@ -937,12 +937,13 @@
     submitBtn.disabled = true;
     submitBtn.textContent = 'Submitting...';
 
-    const payload = JSON.stringify(collectFormData());
+    const formBody = new URLSearchParams();
+    formBody.append('payload', JSON.stringify(collectFormData()));
 
     try {
         const response = await fetch(APPS_SCRIPT_URL, {
             method: 'POST',
-            body: payload
+            body: formBody
         });
         const result = await response.json();
 
@@ -959,21 +960,20 @@
             await fetch(APPS_SCRIPT_URL, {
                 method: 'POST',
                 mode: 'no-cors',
-                body: payload
+                body: formBody
             });
             showStatus('success', 'Submitted! Please check the Church Family Database Google Sheet to confirm your new row.');
             if (document.getElementById('autoDownloadPdf').checked) {
                 await generateAndDownloadPdf();
             }
         } catch (fallbackErr) {
-            showStatus('error', `Request failed (${fallbackErr.message}). Check Apps Script access = Anyone or try another network/browser.`);
+            showStatus('error', `Request failed (${fallbackErr.message}).`);
         }
     } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = originalText;
     }
 });
-
         addMember();
     </script>
 </body>
