@@ -927,7 +927,7 @@
             e.preventDefault();
             clearStatus();
 
-            if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL === 'YOUR_APPS_SCRIPT_WEB_APP_URL') {
+            if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL === 'https://script.google.com/macros/s/AKfycbw9oQsjFjQe1zrRAhMHx3XM4T-9vn7lTl_P2_efzHtRhznHeq1aidzDU2jpz9cfWnQSYg/exec') {
                 showStatus('error', 'Setup incomplete: Paste your deployed Google Apps Script Web App URL into APPS_SCRIPT_URL in the HTML file.');
                 return;
             }
